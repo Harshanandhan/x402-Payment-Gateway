@@ -1,307 +1,34 @@
-# X402 Payment Gateway Demo
+# x402 Payment Gateway (learning notes)
 
-A modern, feature-rich payment gateway demonstration showcasing secure payment processing, transaction management, and API integration.
+**Honesty first:** this repository currently contains **documentation only** (`README.md`, `QUICK_START.md`). There is **no** `backend/`, `frontend/`, tests, or runnable payment code in the tree as of the 2026-09-09 evidence pass.
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Node](https://img.shields.io/badge/node-%3E%3D14.0.0-brightgreen)
-![Status](https://img.shields.io/badge/status-demo-orange)
+Older README text described a full Node/React card+UPI gateway (PCI DSS, Apple Pay, refunds, analytics, support email). **Those claims were not backed by files in this repo** and have been removed.
 
-## 🚀 Features
+## What x402 actually is
 
-- **Secure Payment Processing**: Process credit card, debit card, and UPI payments
-- **Transaction Management**: Track and manage all transactions in real-time
-- **Multiple Payment Methods**: Support for various payment options
-- **RESTful API**: Well-documented API endpoints
-- **Admin Dashboard**: Monitor transactions and analytics
-- **Payment Status Tracking**: Real-time payment status updates
-- **Refund Management**: Process refunds with ease
-- **Transaction History**: Complete audit trail of all transactions
-- **Webhook Support**: Receive payment notifications
-- **Test Mode**: Sandbox environment for testing
+[x402](https://www.x402.org/) is Coinbase’s open protocol that uses HTTP **402 Payment Required** for machine-payable APIs/content with stablecoins (often USDC) across chains such as Base — without traditional user accounts. Facilitators verify and settle payments.
 
-## 📋 Table of Contents
+This repo is a **placeholder / learning stub** for that topic in a portfolio — not a production payment processor and not PCI-compliant software.
 
-- [Installation](#installation)
-- [Quick Start](#quick-start)
-- [API Documentation](#api-documentation)
-- [Payment Methods](#payment-methods)
-- [Security](#security)
-- [Testing](#testing)
-- [Project Structure](#project-structure)
-- [Contributing](#contributing)
+## Evidence (2026-09-09)
 
-## 🛠️ Installation
-
-### Prerequisites
-
-- Node.js (v14 or higher)
-- npm or yarn
-- Git
-
-### Clone the Repository
-
-```bash
-git clone https://github.com/Harshanandhan/x402-Payment-Gateway.git
-cd x402-Payment-Gateway
+```text
+gh api .../git/trees/main?recursive=1
+→ only README.md, QUICK_START.md
 ```
 
-### Backend Setup
+**Proven:** docs-only tree.
+**Not proven / not present:** REST API, React dashboard, card processing, webhooks, Railway/Vercel deploy, tests.
 
-```bash
-cd backend
-npm install
-cp .env.example .env
-# Edit .env with your configuration
-npm start
-```
+## Next real build (optional)
 
-### Frontend Setup
+If this becomes a real lab later, ship at least:
+- a minimal HTTP 402 challenge/response demo
+- facilitator integration against a public testnet
+- honest README with a recorded curl transcript
 
-```bash
-cd frontend
-npm install
-npm start
-```
+Until then, treat this as **notes**, not a product.
 
-## 🚀 Quick Start
+## Author
 
-### 1. Start the Backend Server
-
-```bash
-cd backend
-npm start
-```
-
-The API will be available at `http://localhost:3000`
-
-### 2. Start the Frontend
-
-```bash
-cd frontend
-npm start
-```
-
-The application will be available at `http://localhost:5173`
-
-### 3. Test Payment
-
-Navigate to the demo page and try a test payment:
-
-- **Test Card Number**: 4242 4242 4242 4242
-- **Expiry**: Any future date
-- **CVV**: Any 3 digits
-
-## 📚 API Documentation
-
-### Base URL
-
-```
-http://localhost:3000/api/v1
-```
-
-### Endpoints
-
-#### Initialize Payment
-
-```http
-POST /payments/initialize
-Content-Type: application/json
-
-{
-  "amount": 1000,
-  "currency": "USD",
-  "customer": {
-    "name": "John Doe",
-    "email": "john@example.com",
-    "phone": "+1234567890"
-  },
-  "description": "Product Purchase"
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "transaction_id": "txn_1234567890",
-  "payment_token": "tok_abcdefgh123456",
-  "amount": 1000,
-  "currency": "USD",
-  "status": "pending"
-}
-```
-
-#### Process Payment
-
-```http
-POST /payments/process
-Content-Type: application/json
-
-{
-  "transaction_id": "txn_1234567890",
-  "payment_method": "card",
-  "card_details": {
-    "number": "4242424242424242",
-    "expiry_month": "12",
-    "expiry_year": "2025",
-    "cvv": "123"
-  }
-}
-```
-
-#### Get Transaction Status
-
-```http
-GET /payments/status/:transaction_id
-```
-
-#### Refund Payment
-
-```http
-POST /payments/refund
-Content-Type: application/json
-
-{
-  "transaction_id": "txn_1234567890",
-  "amount": 1000,
-  "reason": "Customer request"
-}
-```
-
-#### Get Transaction History
-
-```http
-GET /payments/history?limit=10&offset=0
-```
-
-## 💳 Payment Methods
-
-### Supported Payment Options
-
-1. **Credit/Debit Cards**
-   - Visa
-   - Mastercard
-   - American Express
-   - Discover
-
-2. **Digital Wallets**
-   - UPI
-   - PayPal
-   - Apple Pay
-   - Google Pay
-
-3. **Bank Transfer**
-   - Direct bank transfer
-   - Net banking
-
-## 🔒 Security
-
-- **PCI DSS Compliance**: Follows Payment Card Industry Data Security Standards
-- **Encryption**: All sensitive data encrypted in transit and at rest
-- **Tokenization**: Card details are tokenized and never stored directly
-- **HTTPS Only**: All API endpoints require HTTPS in production
-- **Rate Limiting**: Protection against brute force attacks
-- **Input Validation**: Comprehensive input sanitization
-
-## 🧪 Testing
-
-### Test Cards
-
-| Card Number | Brand | Result |
-|------------|-------|--------|
-| 4242 4242 4242 4242 | Visa | Success |
-| 4000 0000 0000 0002 | Visa | Declined |
-| 5555 5555 5555 4444 | Mastercard | Success |
-| 3782 822463 10005 | Amex | Success |
-
-### Run Tests
-
-```bash
-# Backend tests
-cd backend
-npm test
-
-# Frontend tests
-cd frontend
-npm test
-```
-
-## 📁 Project Structure
-
-```
-x402-Payment-Gateway/
-├── backend/
-│   ├── src/
-│   │   ├── controllers/
-│   │   ├── models/
-│   │   ├── routes/
-│   │   ├── middleware/
-│   │   ├── utils/
-│   │   └── config/
-│   ├── tests/
-│   ├── package.json
-│   └── server.js
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   ├── styles/
-│   │   └── utils/
-│   ├── package.json
-│   └── index.html
-├── docs/
-├── .gitignore
-├── LICENSE
-└── README.md
-```
-
-## 🌟 Features Roadmap
-
-- [ ] Multi-currency support
-- [ ] Recurring payments
-- [ ] Payment links
-- [ ] QR code payments
-- [ ] Analytics dashboard
-- [ ] Export transactions (CSV, PDF)
-- [ ] Email notifications
-- [ ] SMS notifications
-- [ ] Fraud detection
-- [ ] 3D Secure authentication
-
-## 🤝 Contributing
-
-Contributions are welcome! Please follow these steps:
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 👥 Authors
-
-- **Harshanandhan** - *Initial work* - [GitHub](https://github.com/Harshanandhan)
-
-## 🙏 Acknowledgments
-
-- Built with Node.js and React
-- Inspired by modern payment gateway solutions
-- Special thanks to the open-source community
-
-## 📞 Support
-
-For support, email support@x402payment.com or create an issue in the GitHub repository.
-
-## ⚠️ Disclaimer
-
-This is a demonstration project for educational purposes. Do not use in production without proper security audits and compliance verification.
-
----
-
-**Made with ❤️ by Harshanandhan**
+Harsha Nandhan Reddy — https://github.com/Harshanandhan
